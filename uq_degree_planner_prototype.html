@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="planner-body">
+
+  <div class="app">
+    <div class="topbar">
+      <span class="logo"><i class="ti ti-map-2 ico-14 mr-5" aria-hidden="true"></i>UQ degree planner</span>
+      <div class="nav">
+        <button class="nb active" onclick="showPage('prereq', this)"><i class="ti ti-git-fork ico-12 mr-4" aria-hidden="true"></i>Prerequisites</button>
+        <button class="nb" onclick="showPage('planner', this)"><i class="ti ti-layout-grid ico-12 mr-4" aria-hidden="true"></i>Planner</button>
+        <button class="nb" onclick="showPage('catalogue', this)"><i class="ti ti-book ico-12 mr-4" aria-hidden="true"></i>Catalogue</button>
+        <button class="nb" onclick="showPage('progress', this)"><i class="ti ti-chart-bar ico-12 mr-4" aria-hidden="true"></i>Progress</button>
+        <button class="nb" onclick="showPage('help', this)"><i class="ti ti-help-circle ico-12 mr-4" aria-hidden="true"></i>Help</button>
+      </div>
+    </div>
+
+    <div id="prereq" class="page active">
+      <div class="conflict-bar">
+        <i class="ti ti-alert-triangle ico-15 txt-danger no-shrink" aria-hidden="true"></i>
+        <span>Conflict detected: CSSE4801 requires CSSE3200 — not yet completed. Cannot enrol in S1 2025.</span>
+      </div>
+      <div class="two-col">
+        <div class="sidebar">
+          <span class="slabel">Your courses</span>
+          <div class="chip chip-done"><i class="ti ti-check ico-11" aria-hidden="true"></i>CSSE1001 — completed</div>
+          <div class="chip chip-done"><i class="ti ti-check ico-11" aria-hidden="true"></i>CSSE2010 — completed</div>
+          <div class="chip chip-active"><i class="ti ti-loader ico-11" aria-hidden="true"></i>CSSE3200 — enrolled</div>
+          <div class="chip chip-locked"><i class="ti ti-lock ico-11" aria-hidden="true"></i>CSSE4801 — locked</div>
+          <div class="chip chip-conflict"><i class="ti ti-alert-triangle ico-11" aria-hidden="true"></i>CSSE4400 — conflict</div>
+          <div class="legend-wrap">
+            <span class="slabel">Legend</span>
+            <div class="legend-row"><div class="dot dot-completed"></div>Completed</div>
+            <div class="legend-row"><div class="dot dot-enrolled"></div>Enrolled</div>
+            <div class="legend-row"><div class="dot dot-locked"></div>Locked</div>
+            <div class="legend-row"><div class="dot dot-conflict"></div>Conflict</div>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 800 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#B4B2A9"/></marker>
+              <marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#E24B4A"/></marker>
+            </defs>
+            <line x1="100" y1="55" x2="180" y2="115" stroke="#B4B2A9" stroke-width="1" marker-end="url(#a)"/>
+            <line x1="100" y1="55" x2="180" y2="185" stroke="#B4B2A9" stroke-width="1" marker-end="url(#a)"/>
+            <line x1="260" y1="130" x2="310" y2="100" stroke="#B4B2A9" stroke-width="1" marker-end="url(#a)"/>
+            <line x1="260" y1="130" x2="310" y2="165" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+            <line x1="260" y1="200" x2="310" y2="230" stroke="#B4B2A9" stroke-width="1" marker-end="url(#a)"/>
+            <rect x="40" y="30" width="110" height="48" rx="7" fill="var(--bs-success-bg-subtle)" stroke="var(--bs-success-border-subtle)"/>
+            <text x="95" y="50" text-anchor="middle" font-size="11" font-weight="500" fill="var(--bs-success-text-emphasis)">CSSE1001</text>
+            <text x="95" y="64" text-anchor="middle" font-size="9" fill="var(--bs-success-text-emphasis)">Intro to Software Eng.</text>
+            <text x="95" y="76" text-anchor="middle" font-size="9" fill="var(--bs-success)">Completed</text>
+            <rect x="180" y="100" width="110" height="48" rx="7" fill="var(--bs-success-bg-subtle)" stroke="var(--bs-success-border-subtle)"/>
+            <text x="235" y="120" text-anchor="middle" font-size="11" font-weight="500" fill="var(--bs-success-text-emphasis)">CSSE2010</text>
+            <text x="235" y="134" text-anchor="middle" font-size="9" fill="var(--bs-success-text-emphasis)">Computer Organisation</text>
+            <text x="235" y="146" text-anchor="middle" font-size="9" fill="var(--bs-success)">Completed</text>
+            <rect x="180" y="168" width="110" height="48" rx="7" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="1.5"/>
+            <text x="235" y="188" text-anchor="middle" font-size="11" font-weight="500" fill="#0C447C">CSSE3200</text>
+            <text x="235" y="202" text-anchor="middle" font-size="9" fill="#185FA5">Software Architecture</text>
+            <text x="235" y="214" text-anchor="middle" font-size="9" fill="#378ADD">Enrolled</text>
+            <rect x="310" y="76" width="82" height="46" rx="7" fill="#F1EFE8" stroke="#D3D1C7"/>
+            <text x="351" y="95" text-anchor="middle" font-size="10" font-weight="500" fill="#444441">CSSE4400</text>
+            <text x="351" y="108" text-anchor="middle" font-size="9" fill="#5F5E5A">Cloud Systems</text>
+            <text x="351" y="120" text-anchor="middle" font-size="9" fill="#888780">Locked</text>
+            <rect x="310" y="142" width="82" height="46" rx="7" fill="#FCEBEB" stroke="#F7C1C1" stroke-width="1.5"/>
+            <text x="351" y="161" text-anchor="middle" font-size="10" font-weight="500" fill="#791F1F">CSSE4801</text>
+            <text x="351" y="174" text-anchor="middle" font-size="9" fill="#A32D2D">Capstone A</text>
+            <text x="351" y="186" text-anchor="middle" font-size="9" fill="#E24B4A">Conflict</text>
+            <rect x="310" y="210" width="82" height="46" rx="7" fill="#F1EFE8" stroke="#D3D1C7"/>
+            <text x="351" y="229" text-anchor="middle" font-size="10" font-weight="500" fill="#444441">CSSE4300</text>
+            <text x="351" y="242" text-anchor="middle" font-size="9" fill="#5F5E5A">Distributed Sys.</text>
+            <text x="351" y="254" text-anchor="middle" font-size="9" fill="#888780">Locked</text>
+          </svg>
+          <div class="card mt-8">
+            <div class="section-title">CSSE4801 — capstone project A</div>
+            <div class="info-row"><span class="info-lbl">Prerequisites</span><span class="info-val">CSSE3200, CSSE3010</span></div>
+            <div class="info-row"><span class="info-lbl">Availability</span><span class="info-val">S1, S2</span></div>
+            <div class="info-row"><span class="info-lbl">Status</span><span class="info-val txt-danger">Conflict — prereq not met</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="planner" class="page">
+      <div class="plan-toolbar">
+        <div class="plan-switch">
+          <button class="plan-switch-btn active">Default plan</button>
+          <button class="plan-switch-btn">Customise</button>
+        </div>
+        <span class="plan-meta">Bachelor of Engineering (Software) — 2023 intake</span>
+        <div class="grow"></div>
+        <button class="action-btn btn-inline"><i class="ti ti-download ico-13" aria-hidden="true"></i>Export</button>
+      </div>
+      <div class="two-col-r">
+        <div>
+          <div class="sem-block">
+            <div class="sem-hdr"><span class="sem-title">Year 1 — Semester 1</span><span class="sem-cp">8 CP</span></div>
+            <div class="sem-grid">
+              <div class="cc"><div class="cc-code">CSSE1001</div><div class="cc-name">Intro to software engineering</div><span class="tag t-green">Compulsory</span></div>
+              <div class="cc"><div class="cc-code">MATH1051</div><div class="cc-name">Calculus and linear algebra I</div><span class="tag t-green">Compulsory</span></div>
+              <div class="cc"><div class="cc-code">ENGG1100</div><div class="cc-name">Professional engineering</div><span class="tag t-green">Compulsory</span></div>
+              <div class="cc"><div class="cc-code">ELEC1300</div><div class="cc-name">Electronic circuits</div><span class="tag t-green">Compulsory</span></div>
+            </div>
+          </div>
+          <div class="sem-block">
+            <div class="sem-hdr"><span class="sem-title">Year 1 — Semester 2</span><span class="sem-cp">8 CP</span></div>
+            <div class="sem-grid">
+              <div class="cc"><div class="cc-code">CSSE2010</div><div class="cc-name">Computer organisation</div><span class="tag t-green">Compulsory</span></div>
+              <div class="cc cc-conflict"><div class="cc-code txt-danger">CSSE2002</div><div class="cc-name txt-danger-2">Programming in the large</div><span class="tag t-red">Prereq conflict</span></div>
+              <div class="cc"><div class="cc-code">MATH1052</div><div class="cc-name">Multivariate calculus</div><span class="tag t-green">Compulsory</span></div>
+              <div class="cc"><div class="cc-code">INFS1200</div><div class="cc-name">Intro to databases</div><span class="tag t-blue">Elective</span></div>
+            </div>
+          </div>
+          <div class="sem-block">
+            <div class="sem-hdr"><span class="sem-title">Year 2 — Semester 1</span><span class="sem-cp">6 CP + elective</span></div>
+            <div class="sem-grid">
+              <div class="cc"><div class="cc-code">CSSE3200</div><div class="cc-name">Software architecture</div><span class="tag t-purple">Major</span></div>
+              <div class="cc"><div class="cc-code">CSSE3010</div><div class="cc-name">Embedded systems</div><span class="tag t-purple">Major</span></div>
+              <div class="cc"><div class="cc-code">COMP3506</div><div class="cc-name">Algorithms and data structures</div><span class="tag t-purple">Major</span></div>
+              <div class="cc-empty small-muted"><i class="ti ti-plus ico-12 mr-4" aria-hidden="true"></i>Add elective</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card mb-10 txt-center">
+            <div class="tiny-muted mb-4">Estimated graduation</div>
+            <div class="graduation-value">Nov 2026</div>
+          </div>
+          <div class="card mb-10">
+            <div class="subsection-title mb-10">Degree progress</div>
+            <div class="prog-row"><div class="prog-label"><span>Compulsory</span><span>12/24 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-50 prog-c-compulsory"></div></div></div>
+            <div class="prog-row"><div class="prog-label"><span>Major</span><span>6/32 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-19 prog-c-major"></div></div></div>
+            <div class="prog-row"><div class="prog-label"><span>Electives</span><span>2/16 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-12 prog-c-elective"></div></div></div>
+            <div class="prog-row"><div class="prog-label"><span>Total</span><span>20/96 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-21 prog-c-total"></div></div></div>
+          </div>
+          <div class="conflict-bar mb-0">
+            <i class="ti ti-alert-triangle ico-14 no-shrink" aria-hidden="true"></i>
+            <span class="small-text">1 conflict in Y1 S2 — review plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="catalogue" class="page">
+      <div class="change-bar">
+        <i class="ti ti-bell ico-14 no-shrink" aria-hidden="true"></i>
+        <span>2 courses in your watchlist have been updated this week.</span>
+      </div>
+      <div class="search-row">
+        <input class="search-input" placeholder="Search courses..." value="CSSE">
+        <div class="filter-chip on">All</div>
+        <div class="filter-chip">Available</div>
+        <div class="filter-chip">S1</div>
+        <div class="filter-chip"><i class="ti ti-bell ico-11 mr-3" aria-hidden="true"></i>Changes</div>
+      </div>
+      <div class="two-col-r">
+        <div>
+          <div class="course-row sel">
+            <div class="change-badge"><i class="ti ti-refresh ico-10 mr-2" aria-hidden="true"></i>Updated</div>
+            <div class="cr-hdr"><span class="cr-code">CSSE3200</span><span class="cr-name">Software architecture</span></div>
+            <div class="cr-desc">Design patterns, architectural styles, and system-level software design.</div>
+            <div class="tag-row"><span class="tag t-gray">S1</span><span class="tag t-gray">2 CP</span><span class="tag t-blue">Enrolled</span></div>
+          </div>
+          <div class="course-row">
+            <div class="cr-hdr"><span class="cr-code">CSSE1001</span><span class="cr-name">Intro to software engineering</span></div>
+            <div class="cr-desc">Foundational programming, software design processes and development.</div>
+            <div class="tag-row"><span class="tag t-gray">S1, S2</span><span class="tag t-gray">2 CP</span><span class="tag t-green">Completed</span></div>
+          </div>
+          <div class="course-row">
+            <div class="change-badge"><i class="ti ti-refresh ico-10 mr-2" aria-hidden="true"></i>Updated</div>
+            <div class="cr-hdr"><span class="cr-code">CSSE4400</span><span class="cr-name">Software architecture II</span></div>
+            <div class="cr-desc">Cloud-native design, scalable systems and deployment strategies.</div>
+            <div class="tag-row"><span class="tag t-gray">S2</span><span class="tag t-gray">2 CP</span><span class="tag t-gray">Locked</span></div>
+          </div>
+          <div class="course-row">
+            <div class="cr-hdr"><span class="cr-code">CSSE4801</span><span class="cr-name">Capstone project A</span></div>
+            <div class="cr-desc">Industry-aligned project applying engineering skills to a real problem.</div>
+            <div class="tag-row"><span class="tag t-gray">S1, S2</span><span class="tag t-gray">2 CP</span><span class="tag t-red">Conflict</span></div>
+          </div>
+        </div>
+        <div class="detail-panel">
+          <div class="dp-code">CSSE3200</div>
+          <div class="dp-name">Software architecture</div>
+          <div class="change-bar mb-10">
+            <i class="ti ti-refresh ico-13 no-shrink" aria-hidden="true"></i>
+            <div>
+              <div class="small-strong txt-warning-dark">Updated 3 Mar 2025</div>
+              <div class="tiny-muted txt-warning mt-2">Prerequisite added: CSSE2002 now required. Pre-2024 students exempt.</div>
+            </div>
+          </div>
+          <div class="info-row"><span class="info-lbl">Semester</span><span class="info-val">S1 only</span></div>
+          <div class="info-row"><span class="info-lbl">Credit points</span><span class="info-val">2 CP</span></div>
+          <div class="info-row"><span class="info-lbl">Prerequisites</span><span class="info-val">CSSE1001, CSSE2002</span></div>
+          <div class="info-row"><span class="info-lbl">Faculty</span><span class="info-val">EAIT</span></div>
+          <div class="info-row"><span class="info-lbl">Workload</span><span class="info-val">~10 hrs/week</span></div>
+          <div class="info-row no-border"><span class="info-lbl">Your status</span><span class="info-val txt-info">Enrolled</span></div>
+          <button class="action-btn mt-10"><i class="ti ti-calendar-plus ico-13" aria-hidden="true"></i>Add to planner</button>
+          <button class="action-btn"><i class="ti ti-bell ico-13" aria-hidden="true"></i>Watch for changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="progress" class="page">
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-label">Credit points completed</div><div class="metric-val">20</div></div>
+        <div class="metric"><div class="metric-label">Credit points remaining</div><div class="metric-val">76</div></div>
+        <div class="metric"><div class="metric-label">Semesters completed</div><div class="metric-val">2</div></div>
+        <div class="metric"><div class="metric-label">Est. graduation</div><div class="metric-val metric-small">Nov 2026</div></div>
+      </div>
+      <div class="two-col-r">
+        <div>
+          <div class="card mb-10">
+            <div class="section-title mb-10">Requirements checklist</div>
+            <div class="prog-row"><div class="prog-label"><span>Compulsory courses</span><span class="txt-success">12 / 24 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-50 prog-c-compulsory"></div></div></div>
+            <div class="prog-row"><div class="prog-label"><span>Major courses</span><span class="txt-major">6 / 32 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-19 prog-c-major"></div></div></div>
+            <div class="prog-row"><div class="prog-label"><span>Electives</span><span class="txt-info">2 / 16 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-12 prog-c-elective"></div></div></div>
+            <div class="prog-row mb-0"><div class="prog-label"><span>Overall</span><span>20 / 96 CP</span></div><div class="prog-bar"><div class="prog-fill prog-w-21 prog-c-total"></div></div></div>
+          </div>
+          <div class="card">
+            <div class="section-title mb-12">Degree timeline</div>
+            <div class="timeline">
+              <div class="tl-line"></div>
+              <div class="tl-item"><div class="tl-dot tl-dot-done"></div><div class="tl-sem">Year 1 — Semester 1 <span class="tag t-green ml-6">Complete</span></div><div class="tl-courses">CSSE1001, MATH1051, ENGG1100, ELEC1300</div></div>
+              <div class="tl-item"><div class="tl-dot tl-dot-done"></div><div class="tl-sem">Year 1 — Semester 2 <span class="tag t-green ml-6">Complete</span></div><div class="tl-courses">CSSE2010, MATH1052, INFS1200, CSSE2002</div></div>
+              <div class="tl-item"><div class="tl-dot tl-dot-active"></div><div class="tl-sem">Year 2 — Semester 1 <span class="tag t-blue ml-6">Current</span></div><div class="tl-courses">CSSE3200, CSSE3010, COMP3506 + elective</div></div>
+              <div class="tl-item"><div class="tl-dot tl-dot-future"></div><div class="tl-sem">Year 2 — Semester 2</div><div class="tl-courses">Planned — 4 courses</div></div>
+              <div class="tl-item"><div class="tl-dot tl-dot-future"></div><div class="tl-sem">Year 3 — Semester 1</div><div class="tl-courses">Planned — 4 courses</div></div>
+              <div class="tl-item mb-0"><div class="tl-dot tl-dot-future"></div><div class="tl-sem">Year 3 — Semester 2 <span class="tag t-gray ml-6">Graduation</span></div><div class="tl-courses">Capstone + finals</div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card mb-10">
+            <div class="subsection-title mb-8">Credit validation</div>
+            <div class="info-row"><span class="info-lbl">Compulsory met</span><span class="info-val txt-success">Yes — partial</span></div>
+            <div class="info-row"><span class="info-lbl">Major requirements</span><span class="info-val txt-success">On track</span></div>
+            <div class="info-row"><span class="info-lbl">Elective slots</span><span class="info-val">2 remaining</span></div>
+            <div class="info-row no-border"><span class="info-lbl">On-time graduation</span><span class="info-val txt-success">Yes</span></div>
+          </div>
+          <div class="conflict-bar mb-8">
+            <i class="ti ti-alert-triangle ico-14 no-shrink" aria-hidden="true"></i>
+            <span class="small-text">CSSE4801 conflict may delay graduation if unresolved.</span>
+          </div>
+          <div class="card">
+            <div class="subsection-title mb-8">What-if planner</div>
+            <div class="small-muted mb-8">Simulate adding a course to see how it affects your progress.</div>
+            <input class="search-input input-compact mb-6" placeholder="e.g. CSSE4300">
+            <button class="action-btn mb-0"><i class="ti ti-player-play ico-12" aria-hidden="true"></i>Simulate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="help" class="page">
+      <div class="help-cats">
+        <div class="help-cat"><div class="help-cat-icon"><i class="ti ti-git-fork" aria-hidden="true"></i></div><div class="help-cat-name">Prerequisites</div><div class="help-cat-sub">Chains, waivers, conflicts</div></div>
+        <div class="help-cat"><div class="help-cat-icon"><i class="ti ti-layout-grid" aria-hidden="true"></i></div><div class="help-cat-name">Enrolment</div><div class="help-cat-sub">Add, drop, swap courses</div></div>
+        <div class="help-cat"><div class="help-cat-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div><div class="help-cat-name">Graduation</div><div class="help-cat-sub">Requirements and credit</div></div>
+      </div>
+      <div class="two-col-r">
+        <div>
+          <div class="section-title mb-8">Frequently asked questions</div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Can I enrol in a course if I haven't completed the prerequisite yet?<i class="ti ti-chevron-down ico-13 txt-muted" aria-hidden="true"></i></div>
+            <div class="faq-a">Generally no — prerequisites are enforced by the enrolment system. In some cases a prerequisite waiver can be requested through your faculty. Contact your academic advisor for more information.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">How do electives count toward my degree?<i class="ti ti-chevron-down ico-13 txt-muted" aria-hidden="true"></i></div>
+            <div class="faq-a">Electives contribute to your total credit point requirement. You need to satisfy any faculty-specific elective rules (e.g. minimum level 2 courses). Check your program requirements page for details.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">What happens if I fail a course that is a prerequisite?<i class="ti ti-chevron-down ico-13 txt-muted" aria-hidden="true"></i></div>
+            <div class="faq-a">You will need to re-enrol in the failed course before progressing. This may affect your semester plan and estimated graduation date. Use the planner to simulate the impact and contact your faculty for support.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">My degree structure changed — which rules apply to me?<i class="ti ti-chevron-down ico-13 txt-muted" aria-hidden="true"></i></div>
+            <div class="faq-a">You are generally assessed under the program rules from your year of entry. If the structure has changed significantly, contact your faculty to confirm which version applies to you.</div>
+          </div>
+          <div class="mt-12">
+            <div class="section-title mb-8">Chat with faculty support</div>
+            <div class="chat-wrap">
+              <div class="chat-msg"><div class="chat-bubble bot-bubble">Hi — I can help with course selection, prerequisites, and degree planning. What do you need?</div></div>
+              <div class="chat-msg justify-end"><div class="chat-bubble user-bubble">Can I take CSSE4801 if I'm currently doing CSSE3200?</div></div>
+              <div class="chat-msg"><div class="chat-bubble bot-bubble">No — CSSE4801 requires CSSE3200 to be completed, not just enrolled. You would need to complete it first, then enrol in CSSE4801 the following semester.</div></div>
+              <div class="chat-input-row">
+                <input class="chat-input" placeholder="Type your question...">
+                <button class="action-btn btn-inline mb-0"><i class="ti ti-send ico-13" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title mb-8">Faculty contacts</div>
+          <div class="contact-card">
+            <div class="avatar avatar-jm">JM</div>
+            <div class="contact-info">
+              <div class="contact-name">Dr James Morris</div>
+              <div class="contact-role">EAIT academic advisor</div>
+              <div class="contact-email">j.morris@uq.edu.au</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="avatar avatar-sr">SR</div>
+            <div class="contact-info">
+              <div class="contact-name">Sarah Reynolds</div>
+              <div class="contact-role">Student support officer</div>
+              <div class="contact-email">s.reynolds@uq.edu.au</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="avatar avatar-tn">TN</div>
+            <div class="contact-info">
+              <div class="contact-name">Tom Nguyen</div>
+              <div class="contact-role">HASS faculty advisor</div>
+              <div class="contact-email">t.nguyen@uq.edu.au</div>
+            </div>
+          </div>
+          <button class="action-btn mt-4"><i class="ti ti-mail ico-13" aria-hidden="true"></i>Email faculty directly</button>
+          <button class="action-btn"><i class="ti ti-calendar ico-13" aria-hidden="true"></i>Book an appointment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
+<script>
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleFaq(el){
+  var a=el.querySelector('.faq-a');
+  a.classList.toggle('open');
+}
+</script>
