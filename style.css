@@ -12605,6 +12605,28 @@ textarea.form-control-lg {
   color: var(--bs-secondary-color);
 }
 
+.plan-year-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.25rem;
+}
+
+.plan-year-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+  white-space: nowrap;
+}
+
+.plan-year-select {
+  min-width: 6.5rem;
+  border-radius: 0.65rem;
+  font-size: 0.72rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
 @media (max-width: 1000px) {
   .two-col,
   .two-col-r,
@@ -12624,6 +12646,14 @@ textarea.form-control-lg {
   .nav {
     width: 100%;
   }
+
+  .plan-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .plan-year-picker {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -12641,6 +12671,16 @@ textarea.form-control-lg {
 
   .dp-name {
     font-size: 1.1rem;
+  }
+
+  .plan-year-picker {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .plan-year-select {
+    width: 100%;
   }
 }
 
